@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haunted Client | Minecraft</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/ico_logo.png">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        *{
+            font-family: "Montserrat", sans-serif;
+            font-weight: 600;
+        }
+        body {
+            background: #0f1419;
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 100px auto 50px;
+        }
+        .profile-header {
+            color: white;
+            padding: 30px;
+            border-radius: 30px;
+            position: relative;
+        }
+        .profile-header img {
+            border-radius: 20px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease-in-out;
+        }
+        .profile-header img:hover {
+            transform: scale(1.1);
+        }
+        .profile-header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        .profile-header p {
+            margin: 0;
+            font-size: 16px;
+            color: #cfcfcf;
+        }
+        .nav-tabs {
+            margin-bottom: 20px;
+            border-bottom: none;
+            margin-top: 20px;
+        }
+        .nav-tabs .nav-link {
+            color: #999;
+            border: none;
+            padding: 12px 20px;
+            margin: 10px 5px;
+            background-color: #1e2a3a;
+            border-radius: 12px;
+            transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+        }
+        .nav-tabs .nav-link.active {
+            background-color: #3498db;
+            color: white;
+        }
+        .nav-link:hover {
+            color: white;
+            background-color: #2980b9;
+        }
+        .tab-content {
+            border-radius: 20px;
+        }
+        .tab-content h3 {
+            color: #a6a6a6;
+        }
+        .tab-content p, .tab-content ul, .tab-content li, .tab-content form {
+            color: #d1d1d1;
+        }
+        .data-card {
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            box-shadow: 0 4px 4px rgba(0, 0, 0, 0.2);
+            background: #1e2a3a;
+        }
+        .data-card:hover {
+            transform: scale(1.01);
+        }
+        .data-card h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #c9d1d9;
+        }
+        .data-card p {
+            font-size: 15px;
+            color: #8b949e;
+            margin-bottom: 5px;
+        }
+        .data-card i {
+            font-size: 24px;
+            margin-right: 10px;
+            color: #3498db;
+        }
+        .btn-download {
+            padding: 5px 15px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 4px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+        }
+        .activation-key-form, .change-password-form, .auth-form {
+            margin-top: 20px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 4px rgba(0, 0, 0, 0.2);
+            background: #1e2a3a;
+        }
+        .activation-key-form h4, .change-password-form h4, .auth-form h4 {
+            font-size: 22px;
+            color: #ffffff;
+        }
+        .form-control {
+            margin-bottom: 15px;
+            color: #ffffff;
+            outline: none;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            padding: 10px;
+            font-size: 16px;
+        }
+        .card-body{
+            transition: transform 0.2s ease-in-out;
+            background: #1e2a3a;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px;
+            text-align: center;
+        }
+        .card-body:hover{
+            transform: scale(1.05);
+        }
+        .btn-getstarted {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-getstarted:hover {
+            background: #2980b9;
+            color: white;
+        }
+        .range_box {
+            margin: 20px 0;
+        }
+        .range_box input {
+            width: 100%;
+        }
+        .rangeValue {
+            color: #3498db;
+            font-weight: bold;
+        }
+        .header {
+            background: rgba(14, 22, 33, 0.95);
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .footer {
+            background: #1e2a3a;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+        .logo img {
+            margin-right: 10px;
+        }
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .subscription-free {
+            color: #2ecc71;
+        }
+        .subscription-beta {
+            color: #e74c3c;
+        }
+        .product-badge {
+            background: #3498db;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #1e2a3a, #0f1419);
+            padding: 100px 0;
+            text-align: center;
+            margin-top: 70px;
+        }
+        .hero-section h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #3498db;
+        }
+        .hero-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #ccc;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .disclaimer {
+            background: #3498db;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 50px;
+            border-radius: 10px;
+        }
+        .hwid-placeholder {
+            color: #999;
+            font-style: italic;
+        }
+        .reset-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #1e2a3a;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header class="header fixed-top">
+    <div class="container-xl d-flex align-items-center">
+        <a href="#" class="logo me-auto">
+            <h1 style="margin: 0; font-size: 24px;">Haunted Client</h1>
+        </a>
+
+        <nav class="navmenu">
+            <ul style="list-style: none; display: flex; gap: 20px; margin: 0; padding: 0;">
+                <li><a href="#" style="color: white; text-decoration: none;">Главная</a></li>
+                <li><a href="#" style="color: white; text-decoration: none;">Скачать лаунчер</a></li>
+                <li><a href="#footer" style="color: white; text-decoration: none;">Документы</a></li>
+            </ul>
+        </nav>
+
+        <div class="auth-buttons" id="auth-buttons">
+            <button class="btn-getstarted" onclick="showLogin()">Войти</button>
+            <button class="btn-getstarted" onclick="showRegister()">Регистрация</button>
+        </div>
+        <div id="user-menu" style="display: none;">
+            <span id="user-greeting" style="color: white; margin-right: 15px;"></span>
+            <button class="btn-getstarted" onclick="logout()">Выйти</button>
+        </div>
+    </div>
+</header>
+
+<!-- Главная страница -->
+<section class="hero-section" id="main-page">
+    <div class="container">
+        <h1>HAUNTED CLIENT</h1>
+        <p>Наслаждайтесь каждой минутой игрового процесса с нашим товаром, созданным для вашего комфорта и удовольствия. Он оптимизирован, чтобы сделать Minecraft еще увлекательнее и удобнее, позволяя вам полностью погрузиться в игру без лишних забот.</p>
+        <div class="hero-buttons">
+            <button class="btn-getstarted" onclick="showRegister()">Купить →</button>
+            <button class="btn-getstarted" style="background: transparent; border: 2px solid #3498db;" onclick="scrollToFeatures()">Подробнее</button>
+        </div>
+    </div>
+</section>
+
+<!-- Личный кабинет (скрыт по умолчанию) -->
+<div class="container" id="personal-cabinet" style="display: none;">
+    <div class="row justify-content-center">
+        <div class="col-12 col-xl-11">
+            <ul class="nav nav-tabs" id="myTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview-content" type="button" role="tab">Аккаунт</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="purchase-tab" data-bs-toggle="tab" data-bs-target="#purchase-content" type="button" role="tab">Покупка клиента</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings-content" type="button" role="tab">Дополнительно</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Формы авторизации -->
+    <div id="login-form" class="auth-form" style="display: none;">
+        <h4>Вход в аккаунт</h4>
+        <form id="loginForm">
+            <input type="email" class="form-control" placeholder="Email" required>
+            <input type="password" class="form-control" placeholder="Пароль" required>
+            <button type="submit" class="btn-getstarted">Войти</button>
+        </form>
+        <p style="margin-top: 15px; text-align: center;">
+            Нет аккаунта? <a href="#" onclick="showRegister()" style="color: #3498db;">Зарегистрироваться</a>
+        </p>
+    </div>
+
+    <div id="register-form" class="auth-form" style="display: none;">
+        <h4>Регистрация</h4>
+        <form id="registerForm">
+            <input type="text" class="form-control" placeholder="Имя пользователя" required>
+            <input type="email" class="form-control" placeholder="Email" required>
+            <input type="password" class="form-control" placeholder="Пароль" required>
+            <button type="submit" class="btn-getstarted">Зарегистрироваться</button>
+        </form>
+        <p style="margin-top: 15px; text-align: center;">
+            Уже есть аккаунт? <a href="#" onclick="showLogin()" style="color: #3498db;">Войти</a>
+        </p>
+    </div>
+
+    <div class="row gy-5 gy-lg-0">
+        <div class="col-12 col-lg-6" id="hiddenDiv">
+            <div class="profile-header mt-5 mb-5">
+                <h1 id="user-name">Гость</h1>
+                <p id="user-email">Email: не авторизован</p>
+                <p id="user-uid">UID: ---</p>
+            </div>
+
+            <div class="data-card" style="margin-top: -65px;">
+                <h4><i class="bi bi-shield-check"></i>Статус учётной записи</h4>
+                <div class="status-container">
+                    <div>
+                        <p id="subscription-status" class="subscription-free">Обычная версия активна до: 11.10.2042 12:50</p>
+                    </div>
+                    <button class="btn btn-download" onclick="downloadClient()">Скачать лаунчер</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6" id="sideDiv">
+            <div class="tab-content" id="myTabContent">
+                <!-- Аккаунт -->
+                <div class="tab-pane fade show active" id="overview-content" role="tabpanel">
+                    <h3>Данные</h3>
+                    <div class="data-card">
+                        <h4><i class="bi bi-calendar3"></i>Дата регистрации</h4>
+                        <p id="reg-date">--.--.---- --:--</p>
+                    </div>
+                    <div class="data-card">
+                        <h4><i class="bi bi-award"></i>Тип подписки</h4>
+                        <p id="subscription-type">Обычная <span class="product-badge">БЕСПЛАТНО</span></p>
+                    </div>
+                    <div class="data-card">
+                        <h4><i class="bi bi-laptop"></i>HWID</h4>
+                        <p id="hwid-text" class="hwid-placeholder">HWID появится после скачивания клиента</p>
+                    </div>
+                    <div class="data-card">
+                        <p>Выбор версии</p>
+                        <select class="form-control mb-3" id="version-select">
+                            <option value="free">Бесплатная</option>
+                        </select>
+                        <p>Количество оперативной памяти</p>
+                        <div class="range_box">
+                            <input type="range" class="range" value="6529" min="1024" max="12000">
+                            <span class="rangeValue">6529MB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Покупки -->
+                <div class="tab-pane fade" id="purchase-content" role="tabpanel">
+                    <div class="text-center">
+                        <h1 class="mb-4 display-6 text-white fw-bold mt-5 mb-5">Наши продукты</h1>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card-body text-white">
+                                <div class="card-content">
+                                    <h5 class="card-title">Haunted навсегда</h5>
+                                    <p class="card-text">Вы получаете клиент абсолютно навсегда и все обновления.</p>
+                                    <p>Цена: <span>БЕСПЛАТНО</span></p>
+                                    <button class="btn-getstarted" onclick="activateFree()">Активировать</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card-body text-white">
+                                <div class="card-content">
+                                    <h5 class="card-title">Haunted BETA</h5>
+                                    <p class="card-text">Ранний доступ к бета-версиям с эксклюзивными функциями.</p>
+                                    <p>Цена: <span>459</span>₽</p>
+                                    <a href="https://funpay.com/users/14973033/" class="btn-getstarted" target="_blank">Купить</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card-body text-white">
+                                <div class="card-content">
+                                    <h5 class="card-title">Сброс HWID</h5>
+                                    <p class="card-text">Сброс HWID для запуска с нового компьютера.</p>
+                                    <p>Цена: <span>125</span>₽</p>
+                                    <a href="https://funpay.com/users/14973033/" class="btn-getstarted" target="_blank">Купить</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Дополнительно -->
+                <div class="tab-pane fade" id="settings-content" role="tabpanel">
+                    <h3>Параметры</h3>
+                    <div class="activation-key-form">
+                        <h4>Активация продукта</h4>
+                        <form id="activate-form">
+                            <div class="form-group">
+                                <label class="form-label">Введите код активации BETA</label>
+                                <input type="text" class="form-control" id="activation-key" placeholder="HAUNTED-BETA-XXXX-XXXX" required>
+                                <div id="activate-result" class="mt-2"></div>
+                            </div>
+                            <button type="submit" class="btn-getstarted">Активировать</button>
+                        </form>
+                    </div>
+
+                    <div class="reset-section">
+                        <h4>Сброс HWID</h4>
+                        <form id="reset-hwid-form">
+                            <div class="form-group">
+                                <label class="form-label">Введите код сброса HWID</label>
+                                <input type="text" class="form-control" id="reset-hwid-key" placeholder="HAUNTED-RESET-XXXX-XXXX" required>
+                                <div id="reset-hwid-result" class="mt-2"></div>
+                            </div>
+                            <button type="submit" class="btn-getstarted">Сбросить HWID</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Disclaimer -->
+<div class="disclaimer" id="features">
+    <div class="container">
+        <h4>ВАЖНО!</h4>
+        <p>Наш продукт не связан с Mojang AB и не имеет отношения к Delta Client. Все средства идут на развитие проекта.</p>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer id="footer" class="footer">
+    <div class="container footer-top">
+        <div class="row gy-4">
+            <div class="col-lg-4 col-md-6 footer-about">
+                <a href="#" class="d-flex align-items-center logo">
+                    <span style="font-size: 24px;">Haunted Client</span>
+                </a>
+                <div class="footer-contact">
+                    <p>Наш продукт не связан с MojangAB</p>
+                    <p>Все средства идут на развитие проекта.</p>
+                    <p class="mt-3"><strong>Email: </strong><span>haunted@client.fun</span></p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12">
+                <h4>Наши социальные сети</h4>
+                <p>Подписывайтесь на наши социальные сети</p>
+                <div class="social-links d-flex gap-3">
+                    <a href="https://t.me/HauntedClient" target="_blank" style="color: #3498db; font-size: 24px;"><i class="bi bi-telegram"></i></a>
+                    <a href="https://discord.gg/HauntedClient" target="_blank" style="color: #3498db; font-size: 24px;"><i class="bi bi-discord"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container copyright text-center mt-4">
+        <p>© <span>Copyright</span> <strong>Haunted Client</strong> 2025 | Не связано с Mojang AB и Delta Client</p>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let currentUser = null;
+    let clientDownloaded = false;
+
+    // Ключи для BETA (44 ключа)
+    const betaKeys = [
+        "HAUNTED-BETA-ABCD-1234", "HAUNTED-BETA-EFGH-5678", "HAUNTED-BETA-IJKL-9012",
+        "HAUNTED-BETA-MNOP-3456", "HAUNTED-BETA-QRST-7890", "HAUNTED-BETA-UVWX-1234",
+        "HAUNTED-BETA-YZAB-5678", "HAUNTED-BETA-CDEF-9012", "HAUNTED-BETA-GHIJ-3456",
+        "HAUNTED-BETA-KLMN-7890", "HAUNTED-BETA-OPQR-1234", "HAUNTED-BETA-STUV-5678",
+        "HAUNTED-BETA-WXYZ-9012", "HAUNTED-BETA-1234-ABCD", "HAUNTED-BETA-5678-EFGH",
+        "HAUNTED-BETA-9012-IJKL", "HAUNTED-BETA-3456-MNOP", "HAUNTED-BETA-7890-QRST",
+        "HAUNTED-BETA-1234-UVWX", "HAUNTED-BETA-5678-YZAB", "HAUNTED-BETA-9012-CDEF",
+        "HAUNTED-BETA-3456-GHIJ", "HAUNTED-BETA-7890-KLMN", "HAUNTED-BETA-1234-OPQR",
+        "HAUNTED-BETA-5678-STUV", "HAUNTED-BETA-9012-WXYZ", "HAUNTED-BETA-3456-ABCD",
+        "HAUNTED-BETA-7890-EFGH", "HAUNTED-BETA-1234-IJKL", "HAUNTED-BETA-5678-MNOP",
+        "HAUNTED-BETA-9012-QRST", "HAUNTED-BETA-3456-UVWX", "HAUNTED-BETA-7890-YZAB",
+        "HAUNTED-BETA-1234-CDEF", "HAUNTED-BETA-5678-GHIJ", "HAUNTED-BETA-9012-KLMN",
+        "HAUNTED-BETA-3456-OPQR", "HAUNTED-BETA-7890-STUV", "HAUNTED-BETA-1234-WXYZ",
+        "HAUNTED-BETA-5678-ABCD", "HAUNTED-BETA-9012-EFGH", "HAUNTED-BETA-3456-IJKL",
+        "HAUNTED-BETA-7890-MNOP", "HAUNTED-BETA-1234-QRST"
+    ];
+
+    // Ключи для сброса HWID (40 ключей)
+    const resetHwidKeys = [
+        "HAUNTED-RESET-AAAA-1111", "HAUNTED-RESET-BBBB-2222", "HAUNTED-RESET-CCCC-3333",
+        "HAUNTED-RESET-DDDD-4444", "HAUNTED-RESET-EEEE-5555", "HAUNTED-RESET-FFFF-6666",
+        "HAUNTED-RESET-GGGG-7777", "HAUNTED-RESET-HHHH-8888", "HAUNTED-RESET-IIII-9999",
+        "HAUNTED-RESET-JJJJ-0000", "HAUNTED-RESET-KKKK-1111", "HAUNTED-RESET-LLLL-2222",
+        "HAUNTED-RESET-MMMM-3333", "HAUNTED-RESET-NNNN-4444", "HAUNTED-RESET-OOOO-5555",
+        "HAUNTED-RESET-PPPP-6666", "HAUNTED-RESET-QQQQ-7777", "HAUNTED-RESET-RRRR-8888",
+        "HAUNTED-RESET-SSSS-9999", "HAUNTED-RESET-TTTT-0000", "HAUNTED-RESET-UUUU-1111",
+        "HAUNTED-RESET-VVVV-2222", "HAUNTED-RESET-WWWW-3333", "HAUNTED-RESET-XXXX-4444",
+        "HAUNTED-RESET-YYYY-5555", "HAUNTED-RESET-ZZZZ-6666", "HAUNTED-RESET-1111-AAAA",
+        "HAUNTED-RESET-2222-BBBB", "HAUNTED-RESET-3333-CCCC", "HAUNTED-RESET-4444-DDDD",
+        "HAUNTED-RESET-5555-EEEE", "HAUNTED-RESET-6666-FFFF", "HAUNTED-RESET-7777-GGGG",
+        "HAUNTED-RESET-8888-HHHH", "HAUNTED-RESET-9999-IIII", "HAUNTED-RESET-0000-JJJJ",
+        "HAUNTED-RESET-1111-KKKK", "HAUNTED-RESET-2222-LLLL", "HAUNTED-RESET-3333-MMMM",
+        "HAUNTED-RESET-4444-NNNN"
+    ];
+
+    // Использованные ключи (хранятся в localStorage)
+    let usedBetaKeys = JSON.parse(localStorage.getItem('usedBetaKeys') || '[]');
+    let usedResetKeys = JSON.parse(localStorage.getItem('usedResetKeys') || '[]');
+
+    // Загрузка пользователя при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedUser = localStorage.getItem('currentUser');
+        if (savedUser) {
+            currentUser = JSON.parse(savedUser);
+            updateUserInfo();
+            updateAuthUI();
+            showPersonalCabinet();
+        }
+    });
+
+    // Регистрация
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const username = this[0].value;
+        const email = this[1].value;
+
+        currentUser = {
+            username: username,
+            email: email,
+            uid: Math.floor(100000 + Math.random() * 900000),
+            regDate: new Date().toLocaleString('ru-RU'),
+            subscription: 'free',
+            subscriptionEnd: '11.10.2042 12:50',
+            hwid: null
+        };
+
+        // Сохраняем пользователя
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+        updateUserInfo();
+        showPersonalCabinet();
+        updateAuthUI();
+        document.getElementById('register-form').style.display = 'none';
+        alert('Регистрация успешна! Добро пожаловать, ' + username + '!');
+    });
+
+    // Вход
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!currentUser) {
+            alert('Сначала зарегистрируйтесь!');
+            return;
+        }
+        showPersonalCabinet();
+        updateAuthUI();
+        document.getElementById('login-form').style.display = 'none';
+        alert('Вход выполнен! Добро пожаловать, ' + currentUser.username + '!');
+    });
+
+    // Активация BETA ключа
+    document.getElementById('activate-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!currentUser) {
+            alert('Сначала зарегистрируйтесь!');
+            return;
+        }
+
+        const key = document.getElementById('activation-key').value.toUpperCase().trim();
+        const resultDiv = document.getElementById('activate-result');
+
+        // Проверяем использовался ли ключ
+        if (usedBetaKeys.includes(key)) {
+            resultDiv.innerHTML = '<span style="color: #e74c3c;">❌ Этот ключ уже был использован!</span>';
+            return;
+        }
+
+        if (betaKeys.includes(key)) {
+            // Добавляем ключ в использованные
+            usedBetaKeys.push(key);
+            localStorage.setItem('usedBetaKeys', JSON.stringify(usedBetaKeys));
+
+            currentUser.subscription = 'beta';
+            currentUser.subscriptionEnd = '11.10.2052 12:50';
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            updateVersionSelect();
+            updateUserInfo();
+            resultDiv.innerHTML = '<span style="color: #2ecc71;">✅ Ключ активирован! BETA подписка активна до 11.10.2052</span>';
+        } else {
+            resultDiv.innerHTML = '<span style="color: #e74c3c;">❌ Неверный ключ активации</span>';
+        }
+    });
+
+    // Сброс HWID
+    document.getElementById('reset-hwid-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!currentUser) {
+            alert('Сначала зарегистрируйтесь!');
+            return;
+        }
+
+        if (!currentUser.hwid) {
+            alert('Сначала скачайте клиент чтобы получить HWID!');
+            return;
+        }
+
+        const key = document.getElementById('reset-hwid-key').value.toUpperCase().trim();
+        const resultDiv = document.getElementById('reset-hwid-result');
+
+        // Проверяем использовался ли ключ
+        if (usedResetKeys.includes(key)) {
+            resultDiv.innerHTML = '<span style="color: #e74c3c;">❌ Этот ключ уже был использован!</span>';
+            return;
+        }
+
+        if (resetHwidKeys.includes(key)) {
+            // Добавляем ключ в использованные
+            usedResetKeys.push(key);
+            localStorage.setItem('usedResetKeys', JSON.stringify(usedResetKeys));
+
+            // Генерируем новый HWID
+            currentUser.hwid = generateHWID();
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            updateUserInfo();
+            resultDiv.innerHTML = '<span style="color: #2ecc71;">✅ HWID успешно сброшен! Новый HWID: ' + currentUser.hwid + '</span>';
+        } else {
+            resultDiv.innerHTML = '<span style="color: #e74c3c;">❌ Неверный ключ сброса</span>';
+        }
+    });
+
+    // Активация бесплатной версии
+    function activateFree() {
+        if (!currentUser) {
+            alert('Сначала зарегистрируйтесь!');
+            return;
+        }
+        currentUser.subscription = 'free';
+        currentUser.subscriptionEnd = '11.10.2042 12:50';
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        updateVersionSelect();
+        updateUserInfo();
+        alert('✅ Бесплатная версия активирована!');
+    }
+
+    // Скачивание клиента
+    function downloadClient() {
+        if (!currentUser) {
+            alert('Сначала зарегистрируйтесь!');
+            return;
+        }
+
+        clientDownloaded = true;
+        currentUser.hwid = generateHWID();
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        updateUserInfo();
+        alert('✅ Клиент успешно скачан! HWID сгенерирован.');
+    }
+
+    // Генерация HWID
+    function generateHWID() {
+        const chars = '0123456789abcdef';
+        let hwid = '';
+        for (let i = 0; i < 32; i++) {
+            hwid += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return hwid;
+    }
+
+    // Обновление информации пользователя
+    function updateUserInfo() {
+        if (currentUser) {
+            document.getElementById('user-name').textContent = currentUser.username;
+            document.getElementById('user-email').textContent = 'Email: ' + currentUser.email;
+            document.getElementById('user-uid').textContent = 'UID: ' + currentUser.uid;
+            document.getElementById('reg-date').textContent = currentUser.regDate;
+
+            // HWID
+            if (currentUser.hwid) {
+                document.getElementById('hwid-text').textContent = currentUser.hwid;
+                document.getElementById('hwid-text').className = '';
+            }
+
+            // Подписка
+            if (currentUser.subscription === 'beta') {
+                document.getElementById('subscription-status').textContent = 'BETA активна до: ' + currentUser.subscriptionEnd;
+                document.getElementById('subscription-status').className = 'subscription-beta';
+                document.getElementById('subscription-type').innerHTML = 'BETA <span class="product-badge">ПРЕМИУМ</span>';
+            } else {
+                document.getElementById('subscription-status').textContent = 'Обычная версия активна до: ' + currentUser.subscriptionEnd;
+                document.getElementById('subscription-status').className = 'subscription-free';
+                document.getElementById('subscription-type').innerHTML = 'Обычная <span class="product-badge">БЕСПЛАТНО</span>';
+            }
+        }
+    }
+
+    // Обновление выбора версий
+    function updateVersionSelect() {
+        const select = document.getElementById('version-select');
+        select.innerHTML = '';
+
+        if (currentUser.subscription === 'beta') {
+            select.innerHTML += '<option value="free">Бесплатная</option>';
+            select.innerHTML += '<option value="beta" selected>BETA</option>';
+        } else {
+            select.innerHTML += '<option value="free" selected>Бесплатная</option>';
+        }
+    }
+
+    // Функции навигации
+    function showLogin() {
+        document.getElementById('login-form').style.display = 'block';
+        document.getElementById('register-form').style.display = 'none';
+        showPersonalCabinet();
+    }
+
+    function showRegister() {
+        document.getElementById('register-form').style.display = 'block';
+        document.getElementById('login-form').style.display = 'none';
+        showPersonalCabinet();
+    }
+
+    function showPersonalCabinet() {
+        document.getElementById('main-page').style.display = 'none';
+        document.getElementById('personal-cabinet').style.display = 'block';
+    }
+
+    function showMainPage() {
+        document.getElementById('main-page').style.display = 'block';
+        document.getElementById('personal-cabinet').style.display = 'none';
+        document.getElementById('login-form').style.display = 'none';
+        document.getElementById('register-form').style.display = 'none';
+    }
+
+    function updateAuthUI() {
+        if (currentUser) {
+            document.getElementById('auth-buttons').style.display = 'none';
+            document.getElementById('user-menu').style.display = 'block';
+            document.getElementById('user-greeting').textContent = 'Привет, ' + currentUser.username;
+        } else {
+            document.getElementById('auth-buttons').style.display = 'flex';
+            document.getElementById('user-menu').style.display = 'none';
+        }
+    }
+
+    function logout() {
+        currentUser = null;
+        clientDownloaded = false;
+        localStorage.removeItem('currentUser');
+        showMainPage();
+        updateAuthUI();
+        alert('Вы вышли из аккаунта');
+    }
+
+    function scrollToFeatures() {
+        document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Слайдер памяти
+    document.querySelectorAll('.range_box input').forEach(item => {
+        item.addEventListener('input', function() {
+            const value = this.value;
+            this.closest('.range_box').querySelector('.rangeValue').innerHTML = value + 'MB';
+        });
+    });
+
+    // Навигация по табам
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabs = document.querySelectorAll('.nav-tabs .nav-link');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const activeTab = this.getAttribute('id');
+                const hiddenDiv = document.getElementById('hiddenDiv');
+                const sideDiv = document.getElementById('sideDiv');
+
+                if (activeTab === 'purchase-tab') {
+                    hiddenDiv.style.display = 'none';
+                    sideDiv.classList.remove('col-lg-6');
+                    sideDiv.classList.add('col-12');
+                } else {
+                    hiddenDiv.style.display = 'block';
+                    sideDiv.classList.add('col-lg-6');
+                    sideDiv.classList.remove('col-12');
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>
